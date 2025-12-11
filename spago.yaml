@@ -3,6 +3,7 @@ package:
   dependencies:
     - console
     - effect
+    - flame
     - prelude
   test:
     main: Test.Main
