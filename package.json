@@ -1,10 +1,14 @@
 {
   "name": "flame-testing",
   "version": "1.0.0",
+  "type": "module",
   "scripts": {
-    "dev": "spago build && vite"
+    "dev": "spago build && vite",
+    "watch:sources": "nodemon build.js --watch src --ext purs"
   },
   "devDependencies": {
+    "cross-spawn": "^7.0.6",
+    "nodemon": "^3.1.11",
     "vite": "^7.2.7"
   }
 }
