@@ -1,0 +1,10 @@
+{
+  "name": "flame-testing",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "spago build && vite"
+  },
+  "devDependencies": {
+    "vite": "^7.2.7"
+  }
+}
