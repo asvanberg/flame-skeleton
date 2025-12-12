@@ -5,16 +5,20 @@
         "path": "./",
         "core": {
           "dependencies": [
+            "argonaut-codecs",
             "console",
             "effect",
             "flame",
+            "milkis",
             "prelude"
           ],
           "build_plan": [
             "aff",
+            "aff-promise",
             "argonaut-codecs",
             "argonaut-core",
             "argonaut-generic",
+            "arraybuffer-types",
             "arrays",
             "bifunctors",
             "console",
@@ -41,6 +45,7 @@
             "lazy",
             "lists",
             "maybe",
+            "milkis",
             "newtype",
             "nonempty",
             "nullable",
@@ -660,6 +665,15 @@
         "unsafe-coerce"
       ]
     },
+    "aff-promise": {
+      "type": "registry",
+      "version": "4.0.0",
+      "integrity": "sha256-Kq5EupbUpXeUXx4JqGQE7/RTTz/H6idzWhsocwlEFhM=",
+      "dependencies": [
+        "aff",
+        "foreign"
+      ]
+    },
     "argonaut-codecs": {
       "type": "registry",
       "version": "9.1.0",
@@ -706,6 +720,12 @@
         "prelude",
         "record"
       ]
+    },
+    "arraybuffer-types": {
+      "type": "registry",
+      "version": "3.0.2",
+      "integrity": "sha256-mQKokysYVkooS4uXbO+yovmV/s8b138Ws3zQvOwIHRA=",
+      "dependencies": []
     },
     "arrays": {
       "type": "registry",
@@ -1069,6 +1089,18 @@
         "invariant",
         "newtype",
         "prelude"
+      ]
+    },
+    "milkis": {
+      "type": "registry",
+      "version": "9.0.0",
+      "integrity": "sha256-IeAPHAqqe4NmOpCjnjh6ROZZllM4tfNYAu2hfSOTNBg=",
+      "dependencies": [
+        "aff-promise",
+        "arraybuffer-types",
+        "foreign-object",
+        "prelude",
+        "typelevel-prelude"
       ]
     },
     "newtype": {

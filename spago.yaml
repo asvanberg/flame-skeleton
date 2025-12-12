@@ -1,9 +1,11 @@
 package:
   name: flame-testing
   dependencies:
+    - argonaut-codecs
     - console
     - effect
     - flame
+    - milkis
     - prelude
   test:
     main: Test.Main
