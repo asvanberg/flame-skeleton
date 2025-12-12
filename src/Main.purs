@@ -8,17 +8,19 @@ import Web.DOM.ParentNode (QuerySelector(QuerySelector))
 import Flame.Application (Update)
 import Flame.Html.Attribute as HA
 import Flame.Html.Element as HE
-import Flame.Types (Html)
+import Flame.Types (AppId(AppId), Html)
+import Flame.Subscription (send)
 
 type Model = Int
 
-data Message = Increment | Decrement
+data Message = Initialize | Increment | Decrement
 
 init :: Model
 init = 0
 
 update :: Update Model Message
 update model message = F.noMessages $ case message of
+  Initialize -> 10
   Increment -> model + 1
   Decrement -> model - 1
 
@@ -30,9 +32,12 @@ view model = HE.main []
   ]
 
 main :: Effect Unit
-main = F.mount_ (QuerySelector "body")
-  { model: init
-  , update
-  , view
-  , subscribe: []
-  }
+main = do
+  let appId = AppId "myApp"
+  F.mount (QuerySelector "body") appId
+    { model: init
+    , update
+    , view
+    , subscribe: []
+    }
+  send appId Initialize
