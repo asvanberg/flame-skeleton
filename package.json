@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "dev": "spago build && vite",
-    "watch:sources": "nodemon build.js --watch src --ext purs"
+    "watch:sources": "nodemon build.js --watch src --ext purs",
+    "build": "spago build && vite build"
   },
   "devDependencies": {
     "cross-spawn": "^7.0.6",
