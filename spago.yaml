@@ -7,6 +7,8 @@ package:
     - flame
     - milkis
     - prelude
+    - routing
+    - web-uievents
   test:
     main: Test.Main
     dependencies: []

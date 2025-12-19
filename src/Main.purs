@@ -13,16 +13,18 @@ import Flame.Html.Attribute as HA
 import Flame.Html.Element as HE
 import Flame.Types (AppId(AppId), Html)
 import Flame.Subscription (send)
+import SPA as SPA
 
 type Model =
   { n :: Int
   , users :: Array Api.User
+  , url :: String
   }
 
-data Message = Initialize | Increment | Decrement | UsersLoaded (Array Api.User)
+data Message = Initialize | Increment | Decrement | UsersLoaded (Array Api.User) | UrlChanged String
 
-init :: Model
-init = { n: 0, users: [] }
+init :: String -> Model
+init initialUrl = { n: 0, users: [], url: initialUrl }
 
 update :: Update Model Message
 update model message = case message of
@@ -30,12 +32,21 @@ update model message = case message of
   UsersLoaded users -> F.noMessages $ model { users = users }
   Increment -> F.noMessages $ model { n = model.n + 1 }
   Decrement -> F.noMessages $ model { n = model.n - 1 }
+  UrlChanged url -> F.noMessages $ model { url = url }
 
 view :: Model -> Html Message
 view model = HE.main []
   [ HE.button [ HA.onClick Decrement ] [ HE.text "-" ]
   , HE.text $ show model.n
   , HE.button [ HA.onClick Increment ] [ HE.text "+" ]
+  , HE.menu_
+      [ HE.li_ [ HE.a [ HA.href "/foo" ] [ HE.text "/foo" ] ]
+      , HE.li_ [ HE.a [ HA.href "/bar#baz" ] [ HE.text "/bar#baz" ] ]
+      , HE.li_ [ HE.a [ HA.href "/bar#foo" ] [ HE.text "/bar#foo" ] ]
+      , HE.li_ [ HE.a [ HA.href "/foo?q=1" ] [ HE.text "/foo?q=1" ] ]
+      , HE.li_ [ HE.a [ HA.href "/user/1" ] [ HE.text "/user/1" ] ]
+      ]
+  , HE.p_ [ HE.text "Current url: ", HE.text model.url ]
   , HE.table []
       [ HE.thead []
           [ HE.tr []
@@ -59,8 +70,11 @@ userRow user =
 main :: Effect Unit
 main = do
   let appId = AppId "myApp"
+
+  initialUrl <- SPA.init appId UrlChanged
+
   F.mount (QuerySelector "body") appId
-    { model: init
+    { model: init initialUrl
     , update
     , view
     , subscribe: []
