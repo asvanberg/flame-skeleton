@@ -71,7 +71,7 @@ main :: Effect Unit
 main = do
   let appId = AppId "myApp"
 
-  initialUrl <- SPA.init appId UrlChanged
+  initialUrl <- SPA.init (send appId <<< UrlChanged)
 
   F.mount (QuerySelector "body") appId
     { model: init initialUrl

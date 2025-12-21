@@ -9,9 +9,6 @@ import Data.Traversable (sequence)
 import Effect (Effect)
 import Foreign (unsafeToForeign)
 
-import Flame.Subscription (send) as Flame
-import Flame.Types (AppId) as Flame
-
 import Routing.PushState (makeInterface) as Routing
 
 import Web.Event.EventTarget (addEventListener, eventListener)
@@ -27,7 +24,7 @@ import Control.Monad.Trans.Class (lift)
 import Web.HTML.Location (hash, pathname, search) as DOM
 
 -- | Initialize Single-Page-Application routing by capturing all clicks on <a>
--- | tags and sending them as messages using the provided msg function.
+-- | tags and running the provided effect with the href.
 -- |
 -- | Returns the initial URL.
 -- |
@@ -38,7 +35,7 @@ import Web.HTML.Location (hash, pathname, search) as DOM
 -- | main :: Effect Unit
 -- | main = do
 -- |   let appId = AppId "myApp"
--- |   initialUrl <- SPA.init appId UrlChanged
+-- |   initialUrl <- SPA.init (send appId <<< UrlChanged)
 -- |   F.mount (QuerySelector "body") appId
 -- |     { model: init initialUrl
 -- |     , update
@@ -46,12 +43,8 @@ import Web.HTML.Location (hash, pathname, search) as DOM
 -- |     , subscribe: []
 -- |     }
 -- | ```
-init :: forall a msg. (Show a) => Flame.AppId a msg -> (String -> msg) -> Effect String
-init appId urlChanged = do
-  let
-    handleUrl :: String -> Effect Unit
-    handleUrl url = Flame.send appId (urlChanged url)
-
+init :: (String -> Effect Unit) -> Effect String
+init handleUrl = do
   psi <- Routing.makeInterface
   void $ psi.listen $ handleUrl <<< _.path
 
