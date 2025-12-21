@@ -3,6 +3,8 @@ module SPA where
 import Prelude
 
 import Control.Alternative (guard)
+import Control.Monad.Maybe.Trans (MaybeT(MaybeT), runMaybeT)
+import Control.Monad.Trans.Class (lift)
 import Data.Foldable (fold, or)
 import Data.Traversable (sequence)
 
@@ -11,17 +13,15 @@ import Foreign (unsafeToForeign)
 
 import Routing.PushState (makeInterface) as Routing
 
-import Web.Event.EventTarget (addEventListener, eventListener)
-import Web.HTML.Window (location, toEventTarget) as DOM
-import Web.Event.Event as Event
-import Web.HTML (window) as DOM
-import Web.UIEvent.MouseEvent (altKey, button, ctrlKey, fromEvent, metaKey, shiftKey)
 import Web.DOM.Element as Element
-import Web.UIEvent.MouseEvent.EventTypes as ET
-import Control.Monad.Maybe.Trans (MaybeT(MaybeT), runMaybeT)
 import Web.DOM.ParentNode (QuerySelector(QuerySelector))
-import Control.Monad.Trans.Class (lift)
+import Web.Event.Event as Event
+import Web.Event.EventTarget (addEventListener, eventListener)
+import Web.HTML (window) as DOM
 import Web.HTML.Location (hash, pathname, search) as DOM
+import Web.HTML.Window (location, toEventTarget) as DOM
+import Web.UIEvent.MouseEvent (altKey, button, ctrlKey, fromEvent, metaKey, shiftKey)
+import Web.UIEvent.MouseEvent.EventTypes as ET
 
 -- | Initialize Single-Page-Application routing by capturing all clicks on <a>
 -- | tags and running the provided effect with the href.
